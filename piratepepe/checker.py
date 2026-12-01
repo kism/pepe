@@ -59,10 +59,9 @@ def _check_av_file_with_ffmpeg(file_path: Path) -> bool:
 
     try:
         ff_output = ffmpeg.input(file_path).output(filename="-", f="null")
-        _, stderr = ff_output.run(quiet=True, capture_stderr=True)
-    except ffmpeg.exceptions.FFMpegError as e:
-        logger.warning(" FFMPEG Error: %s", e)
-        logger.warning(stderr.decode().strip())
+        ff_output.run(quiet=True, capture_stderr=True)
+    except ffmpeg.exceptions.FFMpegExecuteError as e:
+        logger.warning(" FFMPEG Error: %s", e.stderr.decode().strip())
         return False
 
     logger.debug(" FFMPEG Pass!")
